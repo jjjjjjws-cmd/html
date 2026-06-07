@@ -43,6 +43,8 @@
     display: flex;
     flex-direction: column;
   }
+
+  /* 메인 UI */
   header {
     background: var(--surface);
     border-bottom: 0.5px solid var(--border);
@@ -50,177 +52,103 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
     flex-shrink: 0;
   }
-  .logo {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.4px;
-    color: var(--text);
-  }
+  .logo { font-size: 16px; font-weight: 600; letter-spacing: -0.4px; }
   .logo span { font-weight: 400; color: var(--muted); }
-  .tabs {
-    display: flex;
-    gap: 4px;
-    margin-left: auto;
-  }
+  .tabs { display: flex; gap: 4px; margin-left: auto; }
   .tab-btn {
-    padding: 6px 14px;
-    font-size: 13px;
+    padding: 6px 14px; font-size: 13px;
     border-radius: var(--radius-sm);
     border: 0.5px solid var(--border);
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-    font-weight: 400;
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
   }
   .tab-btn.active {
-    background: var(--bg);
-    color: var(--text);
-    border-color: var(--border-em);
-    font-weight: 500;
+    background: var(--bg); color: var(--text);
+    border-color: var(--border-em); font-weight: 500;
   }
-  .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 14px;
-    gap: 10px;
-  }
-  .panel { display: none; flex-direction: column; gap: 10px; flex: 1; }
+  .content { flex: 1; display: flex; flex-direction: column; padding: 14px; gap: 10px; }
+  .panel { display: none; flex-direction: column; gap: 10px; }
   .panel.active { display: flex; }
 
-  /* Drop zone */
   .drop-zone {
     border: 1.5px dashed var(--border-em);
     border-radius: var(--radius);
     background: var(--surface);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 40px 20px;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-    text-align: center;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; padding: 60px 20px;
+    cursor: pointer; transition: all 0.2s;
+    position: relative; text-align: center;
   }
   .drop-zone input[type=file] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+    width: 100%; height: 100%;
   }
   .drop-zone:hover, .drop-zone.drag-over {
-    border-color: var(--accent);
-    background: var(--accent-bg);
+    border-color: var(--accent); background: var(--accent-bg);
   }
   .drop-zone i { font-size: 40px; color: var(--muted); }
-  .drop-label { font-size: 15px; font-weight: 500; color: var(--text); }
+  .drop-label { font-size: 15px; font-weight: 500; }
   .drop-sub { font-size: 13px; color: var(--muted); }
 
-  /* File bar */
-  .file-bar {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 12px;
-    background: var(--surface);
-    border-radius: var(--radius-sm);
-    border: 0.5px solid var(--border);
-    font-size: 13px;
-  }
-  .file-bar.visible { display: flex; }
-  .file-bar i { color: var(--muted); font-size: 16px; }
-  .fname { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .clear-btn {
-    background: none; border: none; cursor: pointer;
-    color: var(--muted); font-size: 18px; padding: 0;
-    display: flex; align-items: center;
-  }
-
-  /* URL */
   .url-row { display: flex; gap: 8px; }
   .url-row input {
-    flex: 1;
-    padding: 9px 12px;
-    font-size: 14px;
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--text);
-    outline: none;
+    flex: 1; padding: 9px 12px; font-size: 14px;
+    border: 0.5px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--text); outline: none;
   }
   .url-row input:focus { border-color: var(--accent); }
   .url-row button {
-    padding: 9px 18px;
-    font-size: 14px;
-    font-weight: 500;
-    border-radius: var(--radius-sm);
-    border: 0.5px solid var(--border-em);
-    background: var(--surface);
-    color: var(--text);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s;
+    padding: 9px 18px; font-size: 14px; font-weight: 500;
+    border-radius: var(--radius-sm); border: 0.5px solid var(--border-em);
+    background: var(--surface); color: var(--text); cursor: pointer;
+    white-space: nowrap; transition: background 0.15s;
   }
   .url-row button:hover { background: var(--bg); }
 
-  /* Preview */
-  .preview-wrap {
-    flex: 1;
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 0.5px solid var(--border);
-    background: #fff;
-    display: none;
-    min-height: 50dvh;
-  }
-  .preview-wrap.visible { display: block; }
-  .preview-wrap iframe {
-    width: 100%; height: 100%;
-    border: none; display: block;
-    min-height: 50dvh;
-  }
-  .placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 48px 20px;
-    color: var(--hint);
-    font-size: 13px;
-    text-align: center;
-  }
-  .placeholder i { font-size: 32px; }
-
-  /* Banner */
   .banner {
-    background: var(--accent-bg);
-    border: 0.5px solid var(--accent-border);
-    border-radius: var(--radius-sm);
-    padding: 10px 13px;
-    font-size: 13px;
-    color: var(--accent);
-    line-height: 1.6;
+    background: var(--accent-bg); border: 0.5px solid var(--accent-border);
+    border-radius: var(--radius-sm); padding: 10px 13px;
+    font-size: 13px; color: var(--accent); line-height: 1.6;
   }
-  .hint-text {
-    font-size: 12px;
-    color: var(--hint);
-    text-align: center;
-    padding: 2px 0;
+  .hint-text { font-size: 12px; color: var(--hint); text-align: center; padding: 2px 0; }
+
+  /* 전체화면 오버레이 */
+  .overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    flex-direction: column; background: #fff;
+  }
+  .overlay.visible { display: flex; }
+  .overlay-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    flex-shrink: 0;
+  }
+  .overlay-bar .fname-disp {
+    flex: 1; font-size: 13px; font-weight: 500;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--text);
+  }
+  .back-btn {
+    display: flex; align-items: center; gap: 5px;
+    padding: 6px 12px; font-size: 13px; font-weight: 500;
+    border-radius: var(--radius-sm); border: 0.5px solid var(--border-em);
+    background: var(--surface); color: var(--text); cursor: pointer;
+    flex-shrink: 0;
+  }
+  .overlay iframe {
+    flex: 1; width: 100%; border: none; display: block;
   }
 </style>
 </head>
 <body>
+
+<!-- 메인 -->
 <header>
   <span class="logo">HTML <span>뷰어</span></span>
   <div class="tabs">
@@ -230,8 +158,6 @@
 </header>
 
 <div class="content">
-
-  <!-- Upload -->
   <div class="panel active" id="panel-upload">
     <div class="drop-zone" id="dropZone">
       <input type="file" id="fileInput" accept=".html,.htm">
@@ -239,18 +165,9 @@
       <span class="drop-label">HTML 파일 선택 또는 드래그</span>
       <span class="drop-sub">.html / .htm 지원</span>
     </div>
-    <div class="file-bar" id="fileBar">
-      <i class="ti ti-file"></i>
-      <span class="fname" id="fileName"></span>
-      <button class="clear-btn" id="clearBtn"><i class="ti ti-x"></i></button>
-    </div>
-    <div class="preview-wrap" id="uploadPreview">
-      <iframe id="uploadFrame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
-    </div>
     <p class="hint-text">파일은 브라우저에서만 처리됩니다 — 서버 전송 없음</p>
   </div>
 
-  <!-- URL -->
   <div class="panel" id="panel-url">
     <div class="banner">
       <strong>📱 홈 화면에 추가하면 앱처럼 사용 가능</strong><br>
@@ -260,20 +177,23 @@
       <input type="url" id="urlInput" placeholder="https://example.com/page.html">
       <button id="loadBtn">불러오기</button>
     </div>
-    <div class="preview-wrap" id="urlPreview">
-      <iframe id="urlFrame"></iframe>
-    </div>
-    <div class="placeholder" id="urlPlaceholder">
-      <i class="ti ti-link"></i>
-      URL을 입력하고 불러오기를 누르세요
-    </div>
     <p class="hint-text">X-Frame-Options 설정에 따라 일부 사이트는 표시되지 않을 수 있습니다</p>
   </div>
+</div>
 
+<!-- 전체화면 오버레이 -->
+<div class="overlay" id="overlay">
+  <div class="overlay-bar">
+    <button class="back-btn" id="backBtn">
+      <i class="ti ti-arrow-left" style="font-size:16px;"></i> 뒤로
+    </button>
+    <span class="fname-disp" id="overlayTitle"></span>
+  </div>
+  <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-forms" allow="fullscreen"></iframe>
 </div>
 
 <script>
-  // Tabs
+  // 탭
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -283,25 +203,39 @@
     });
   });
 
-  // File upload
-  const dropZone = document.getElementById('dropZone');
+  const overlay = document.getElementById('overlay');
+  const previewFrame = document.getElementById('previewFrame');
+  const overlayTitle = document.getElementById('overlayTitle');
+  const backBtn = document.getElementById('backBtn');
+
+  function openOverlay(title) {
+    overlayTitle.textContent = title;
+    overlay.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+
+  backBtn.addEventListener('click', () => {
+    overlay.classList.remove('visible');
+    document.body.style.overflow = '';
+    previewFrame.srcdoc = '';
+    previewFrame.src = '';
+  });
+
+  // 파일 업로드
   const fileInput = document.getElementById('fileInput');
-  const fileBar = document.getElementById('fileBar');
-  const fileName = document.getElementById('fileName');
-  const clearBtn = document.getElementById('clearBtn');
-  const uploadPreview = document.getElementById('uploadPreview');
-  const uploadFrame = document.getElementById('uploadFrame');
+  const dropZone = document.getElementById('dropZone');
 
   function loadFile(file) {
     if (!file || !file.name.match(/\.html?$/i)) {
       alert('.html 또는 .htm 파일만 지원합니다.');
       return;
     }
-    fileName.textContent = file.name;
-    fileBar.classList.add('visible');
-    uploadPreview.classList.add('visible');
     const reader = new FileReader();
-    reader.onload = e => { uploadFrame.srcdoc = e.target.result; };
+    reader.onload = e => {
+      previewFrame.src = '';
+      previewFrame.srcdoc = e.target.result;
+      openOverlay(file.name);
+    };
     reader.readAsText(file, 'UTF-8');
   }
 
@@ -313,26 +247,17 @@
     dropZone.classList.remove('drag-over');
     loadFile(e.dataTransfer.files[0]);
   });
-  clearBtn.addEventListener('click', () => {
-    fileInput.value = '';
-    fileBar.classList.remove('visible');
-    uploadPreview.classList.remove('visible');
-    uploadFrame.srcdoc = '';
-  });
 
   // URL
   const urlInput = document.getElementById('urlInput');
   const loadBtn = document.getElementById('loadBtn');
-  const urlFrame = document.getElementById('urlFrame');
-  const urlPreview = document.getElementById('urlPreview');
-  const urlPlaceholder = document.getElementById('urlPlaceholder');
 
   function loadUrl() {
     const url = urlInput.value.trim();
     if (!url) return;
-    urlPlaceholder.style.display = 'none';
-    urlPreview.classList.add('visible');
-    urlFrame.src = url;
+    previewFrame.srcdoc = '';
+    previewFrame.src = url;
+    openOverlay(url);
   }
 
   loadBtn.addEventListener('click', loadUrl);
